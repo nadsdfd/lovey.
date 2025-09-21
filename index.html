@@ -1,0 +1,82 @@
+<!-- Password Section -->
+<div class="container" id="passwordSection">
+  <label for="secret">Enter the secret code</label>
+  <input type="password" id="secret" placeholder="Enter password...">
+  <button onclick="checkPassword()">Open</button>
+</div>
+
+<!-- Letter Section -->
+<section id="letter" style="display: none;">
+  <div class="card">
+    <h2>💌 Hi Lovey 💌</h2>
+    <p>
+      Hi lovey, I know lately it’s been hard for both of us pero u still choose me always :<
+      Thank you for never giving up on us kahit na may mga times na parang ang bigat at ang hirap.
+      I know I’m not perfect and I make mistakes, but you still choose to stay, to understand, and to love me.
+      That means so much to me more than I can ever put into words.
+    </p>
+    <p>
+      Ikaw yung safe place ko, the one I want to run to no matter what happens.
+      Kahit anong hirap, kahit ilang tampuhan, ikaw at ikaw pa rin yung pipiliin ko.
+      I promise to love you through the hard days, celebrate with you on the good days,
+      and hold on to you every single day in between.
+    </p>
+    <p>
+      Mahal na mahal kita, always and forever. 💕
+    </p>
+  </div>
+</section>
+
+<!-- Music Section -->
+<section id="music" style="display: none;">
+  <div class="card">
+    <h2>🎶 Our Songs 🎶</h2>
+    <audio id="audioPlayer" controls></audio>
+    <p id="nowPlaying"></p>
+    <button onclick="nextSong()">⏭️ Next Song</button>
+  </div>
+</section>
+
+<script>
+  // Playlist
+  const songs = [
+    { src: "songs/pag-ibig-ikaw-at-ako.mp3", title: "Pag-ibig Ikaw at Ako — Earl Agustin" },
+    { src: "songs/museo.mp3", title: "Museo" },
+    { src: "songs/kusapiling-b.mp3", title: "Kusapiling B — Anthony Meneses" },
+    { src: "songs/dito-ka-sakin.mp3", title: "Dito Ka Sakin — Earl Agustin" }
+  ];
+
+  let currentSong = 0;
+  const audioPlayer = document.getElementById("audioPlayer");
+  const nowPlaying = document.getElementById("nowPlaying");
+
+  function loadSong(index) {
+    audioPlayer.src = songs[index].src;
+    nowPlaying.textContent = songs[index].title;
+    audioPlayer.play().catch(err => {
+      console.log("Autoplay blocked, please press play:", err);
+    });
+  }
+
+  function nextSong() {
+    currentSong = (currentSong + 1) % songs.length;
+    loadSong(currentSong);
+  }
+
+  audioPlayer.addEventListener("ended", () => {
+    nextSong();
+  });
+
+  // Password check
+  function checkPassword() {
+    const input = document.getElementById("secret").value;
+    if (input === "luvleyfey") {
+      document.getElementById("passwordSection").style.display = "none";
+      document.getElementById("letter").style.display = "block";
+      document.getElementById("music").style.display = "block";
+      loadSong(currentSong); // ✅ play after unlock
+    } else {
+      alert("Wrong password!");
+    }
+  }
+</script>
